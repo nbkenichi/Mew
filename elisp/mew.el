@@ -47,7 +47,10 @@
   "Debug category: `decode', `encode', `ls', `net', `passwd-debug', `pgp',
 `smime', `sort', or `thread'; `t' for all.")
 (defun mew-debug (category)
-  (or (eq mew-debug t) (eq mew-debug category)))
+  (or (eq mew-debug t)
+      (if (listp mew-debug)
+          (memq category mew-debug)
+        (eq mew-debug category))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
